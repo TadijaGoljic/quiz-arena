@@ -1,0 +1,17 @@
+.venv/
+venv/
+
+node_modules/
+dist/
+.angular/
+
+.gradle/
+build/
+local.properties
+*.iml
+
+.idea/
+.vscode/
+
+.DS_Store
+Thumbs.db
