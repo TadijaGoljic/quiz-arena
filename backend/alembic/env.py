@@ -8,6 +8,7 @@ from sqlalchemy.ext.asyncio import async_engine_from_config
 
 from app.core.config import settings
 from app.infrastructure.database import Base
+from app.modules.identity import models as identity_models # noqa: F401
 
 config = context.config
 
