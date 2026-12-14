@@ -5,6 +5,7 @@ class Settings(BaseSettings):
     app_name: str = 'Quiz Arena API'
     environment: str = 'development'
     database_url: str
+    test_database_url: str
     jwt_secret_key: str
     jwt_algorithm: str = 'HS256'
     access_token_expire_minutes: int = 60

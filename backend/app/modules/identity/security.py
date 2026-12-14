@@ -28,7 +28,7 @@ def create_access_token(subject: uuid.UUID) -> str:
     }
     return jwt.encode(
         payload=payload,
-        key=settings.secret_key,
+        key=settings.jwt_secret_key,
         algorithm=settings.jwt_algorithm,
     )
 
