@@ -36,11 +36,11 @@ async def test_register_duplicate_email_returns_409(client: AsyncClient) -> None
     assert first.status_code == 201
 
     second = await client.post(
-        url="/auth/register",
+        url='/auth/register',
         json={
-            "username": "QuizMaster2",
-            "email": "master@quiz.com",
-            "password": "QuizMaster123!",
+            'username': 'QuizMaster2',
+            'email': 'master@quiz.com',
+            'password': 'QuizMaster123!',
         },
     )
     assert second.status_code == 409

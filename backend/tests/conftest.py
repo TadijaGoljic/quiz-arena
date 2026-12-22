@@ -21,12 +21,12 @@ from app.modules.identity.models import User  # noqa: E402
 
 
 def _build_test_database_url() -> str | bytes:
-    explicit_url = os.getenv("TEST_DATABASE_URL")
+    explicit_url = os.getenv('TEST_DATABASE_URL')
     if explicit_url:
         return explicit_url
 
     parsed = urlparse(settings.database_url)
-    return urlunparse(parsed._replace(path="/quiz_arena_test"))
+    return urlunparse(parsed._replace(path='/quiz_arena_test'))
 
 
 TEST_DATABASE_URL = _build_test_database_url()
@@ -70,7 +70,7 @@ async def client(
     app.dependency_overrides[get_db] = override_get_db
 
     transport = ASGITransport(app=app)
-    async with AsyncClient(transport=transport, base_url="http://test") as ac:
+    async with AsyncClient(transport=transport, base_url='http://test') as ac:
         yield ac
 
     app.dependency_overrides.clear()

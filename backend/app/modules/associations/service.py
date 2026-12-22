@@ -86,9 +86,16 @@ def _get_session_column(session: AssociationGameSession, label: str) -> Associat
     return column
 
 
+def _as_utc(dt: datetime) -> datetime:
+    if dt.tzinfo is None:
+        return dt.replace(tzinfo=timezone.utc)
+    return dt.astimezone(timezone.utc)
+
+
 def _build_game_session_response(session: AssociationGameSession, now: datetime | None = None) -> GameSessionResponse:
-    current_time = now or datetime.now(timezone.utc)
-    remaining_seconds = max(0, int((session.expires_at - current_time).total_seconds()))
+    current_time = _as_utc(now or datetime.now(timezone.utc))
+    expires_at = _as_utc(session.expires_at)
+    remaining_seconds = max(0, int((expires_at - current_time).total_seconds()))
 
     is_finished = session.status != AssociationGameStatus.IN_PROGRESS.value
     reveal_final = session.is_final_solved or is_finished
