@@ -1,10 +1,10 @@
-"""initial_schema
+'''initial_schema
 
 Revision ID: 158d54766a98
 Revises: 
 Create Date: 2026-12-13 16:56:33.394674
 
-"""
+'''
 from typing import Sequence, Union
 
 from alembic import op
@@ -19,10 +19,10 @@ depends_on: Union[str, Sequence[str], None] = None
 
 
 def upgrade() -> None:
-    """Upgrade schema."""
+    '''Upgrade schema.'''
     pass
 
 
 def downgrade() -> None:
-    """Downgrade schema."""
+    '''Downgrade schema.'''
     pass
