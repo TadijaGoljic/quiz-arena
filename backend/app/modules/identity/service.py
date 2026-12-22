@@ -1,3 +1,5 @@
+import uuid
+
 from fastapi import HTTPException, status
 from sqlalchemy import select, or_
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -53,14 +55,14 @@ async def authenticate_user(db: AsyncSession, payload: UserLoginRequest) -> Toke
     if user is None or not verify_password(payload.password, user.hashed_password):
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Bad credentials.",
-            headers={"WWW-Authenticate": "Bearer"},
+            detail='Bad credentials.',
+            headers={'WWW-Authenticate': 'Bearer'},
         )
 
     if not user.is_active:
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
-            detail="Inactive user.",
+            detail='Inactive user.',
         )
 
     token = create_access_token(user.id)
@@ -70,7 +72,7 @@ async def authenticate_user(db: AsyncSession, payload: UserLoginRequest) -> Toke
     )
 
 
-async def get_user_by_id(db: AsyncSession, user_id: int) -> User | None:
+async def get_user_by_id(db: AsyncSession, user_id: uuid.UUID) -> User | None:
     statement = select(User).where(User.id == user_id)
     user = await db.execute(statement)
     return user.scalar_one_or_none()

@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 
 from app.modules.identity.router import router as identity_router
+from app.modules.associations.router import router as associations_router
 
 app = FastAPI(
     title='Quiz Arena API',
@@ -9,6 +10,7 @@ app = FastAPI(
 )
 
 app.include_router(identity_router)
+app.include_router(associations_router)
 
 
 @app.get('/health')

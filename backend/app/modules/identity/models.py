@@ -10,7 +10,7 @@ from app.infrastructure.database import Base
 
 
 class User(Base):
-    __tablename__ = "users"
+    __tablename__ = 'users'
 
     id: Mapped[uuid.UUID] = mapped_column(
         UUID(as_uuid=True),
